@@ -195,3 +195,10 @@ Sandboxed server feasibility is demonstrated. Cross-browser feasibility and App 
 ### Physical iPhone installation — November 28, 2026
 
 Continued at the operator's request after the earlier deferral. `devicectl` found the paired iPhone 13 Pro Max available, installed the signed 0.5.0 companion build successfully, and confirmed application launch (`com.timeowilliams.DeepFocusCompanion`). GitHub credential entry and the first real upload remain pending; installation/launch does not validate collection or background delivery.
+
+
+### First real location capture — November 28, 2026
+
+Operator reported the upload-success option. Independent verification found no observation files under the configured private repository's `data/location` directory. A scoped app-container check confirmed sharing enabled for `timeowilliams/cursor-skills`, branch `main`, and two actual phone location readings at 21:30:11 and 21:30:18 Eastern. Both remained in the durable pending queue; `lastUploadedAt` was absent. Reported horizontal accuracies were approximately 4.7 and 4.6 meters (sensor-reported uncertainty, not independently measured accuracy). The temporary preference/outbox diagnostic copies were removed without displaying coordinates or reading the Keychain credential.
+
+This verifies foreground collection and local persistence, not GitHub delivery. Requested the exact status after a manual retry to distinguish authentication/permission errors from network failure; upload and background/offline recovery remain unverified.
