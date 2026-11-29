@@ -190,3 +190,8 @@ Sandboxed server feasibility is demonstrated. Cross-browser feasibility and App 
 - Cursor Skills repository private visibility and connector access verified. Added direct GitHub day reader and contract/routing instructions there; 3 reader tests pass (local/UTC day boundaries, missing-data semantics, private-only reads).
 - Operator explicitly deferred installation. No physical-phone background/battery trial, phone credential setup, real-location upload, or review-to-calendar live reconstruction has been verified. No real location uploaded during this implementation.
 - Build instructions, data contract, retry behavior and remaining physical checks: `docs/location-github-setup.md`.
+
+
+### Physical iPhone installation — November 28, 2026
+
+Continued at the operator's request after the earlier deferral. `devicectl` found the paired iPhone 13 Pro Max available, installed the signed 0.5.0 companion build successfully, and confirmed application launch (`com.timeowilliams.DeepFocusCompanion`). GitHub credential entry and the first real upload remain pending; installation/launch does not validate collection or background delivery.
