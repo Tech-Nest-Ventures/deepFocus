@@ -202,3 +202,10 @@ Continued at the operator's request after the earlier deferral. `devicectl` foun
 Operator reported the upload-success option. Independent verification found no observation files under the configured private repository's `data/location` directory. A scoped app-container check confirmed sharing enabled for `timeowilliams/cursor-skills`, branch `main`, and two actual phone location readings at 21:30:11 and 21:30:18 Eastern. Both remained in the durable pending queue; `lastUploadedAt` was absent. Reported horizontal accuracies were approximately 4.7 and 4.6 meters (sensor-reported uncertainty, not independently measured accuracy). The temporary preference/outbox diagnostic copies were removed without displaying coordinates or reading the Keychain credential.
 
 This verifies foreground collection and local persistence, not GitHub delivery. Requested the exact status after a manual retry to distinguish authentication/permission errors from network failure; upload and background/offline recovery remain unverified.
+
+
+### First real GitHub delivery verified — November 28, 2026
+
+After the operator corrected the phone token's repository permissions and retried, the existing Cursor Skills reader fetched two real observations directly from the private GitHub repository on `main` at 21:36:13 Eastern. Observation times were 21:30:11 and 21:30:18 Eastern; both original timestamps were preserved across the failed-upload interval. Both IDs were unique and coordinate bounds were valid. The UTC date partition correctly resolved into the November 28 Eastern review day. Coordinates and credentials were not printed or copied into this validation record.
+
+Verified: physical iPhone collection → queued local persistence → successful retry into private GitHub JSON → existing daily-review reader retrieval. Not yet verified: automatic locked-phone cadence, offline network recovery without manual retry, battery impact, or actual use of these observations by a review/calendar chat.
