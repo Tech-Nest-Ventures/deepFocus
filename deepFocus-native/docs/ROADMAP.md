@@ -69,3 +69,10 @@ Remaining gates: live multi-Google-account access, permissions/revocation, recur
 - Local records have no automatic retention deletion. They remain in the app sandbox; automatic cloud backup/sync is not implemented. Export currently moves confirmations/context, not raw desktop observations.
 - The frozen charter has a read-only mode, checksum, automated test, and per-project agent instructions. This protects against accidental drift; no remote backup or tamper-proof storage has been created.
 - Remaining integration gates are recorded in `VALIDATION.md`. Do not label a direction complete solely because it compiles.
+
+
+## Location-only GitHub delivery — November 28, 2026
+
+Operator simplified the next milestone: iPhone location → private GitHub JSON → existing daily review/calendar chats. No new calendar integration, custom backend, account system, or real-data MCP server is needed for this slice. Cursor Skills is the default destination. The phone-accompanies-operator assumption is explicit; location still does not prove activity.
+
+Implemented optional 15-minute callback sampling, durable outbox, Keychain credential setup, private-repository verification, conflict-safe daily uploads and stop controls. See [setup and contract](location-github-setup.md). Automated validation and builds are recorded in VALIDATION.md. Installation was deferred by the operator; token setup and physical background/offline testing remain open. Do not mark end-to-end sync complete.

@@ -180,3 +180,13 @@ Also pending: menu-bar popover behavior independent of the new setup window, ico
 7. Run `python3 scripts/bridge_smoke.py`. Measure CPU and RSS with the menu closed and extensions paired; record sustained samples separately from the baseline above.
 
 Sandboxed server feasibility is demonstrated. Cross-browser feasibility and App Store readiness remain open gates; a successful build is not evidence of either.
+
+
+## Location-only GitHub beta — November 28, 2026
+
+- Core suite: 95 tests pass (11 new location/upload tests). Covers cadence, invalid fixes, delayed observation time, UTC partitioning, durable outbox round trips, timestamp precision across retries, private-repository rejection, conflict merge, lost success response deduplication, authentication failure retention, malformed remote file rejection. HTTP tests use injected transport; they do not demonstrate a real phone upload.
+- iOS simulator Debug build succeeded. iPhone Release build succeeded with existing development signing; `codesign --verify --deep --strict` passed with access to the signing trust store. App bundle measured 1.6 MB (`du -sh`).
+- Signed development artifact: `build/location-sharing/DeepFocusCompanion-location.zip`. This is an Xcode/devicectl-installable app bundle, not a TestFlight/App Store or tap-to-install package.
+- Cursor Skills repository private visibility and connector access verified. Added direct GitHub day reader and contract/routing instructions there; 3 reader tests pass (local/UTC day boundaries, missing-data semantics, private-only reads).
+- Operator explicitly deferred installation. No physical-phone background/battery trial, phone credential setup, real-location upload, or review-to-calendar live reconstruction has been verified. No real location uploaded during this implementation.
+- Build instructions, data contract, retry behavior and remaining physical checks: `docs/location-github-setup.md`.

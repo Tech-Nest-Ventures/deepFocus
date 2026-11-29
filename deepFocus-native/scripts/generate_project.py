@@ -66,7 +66,7 @@ common = dict(SDKROOT="macosx", MACOSX_DEPLOYMENT_TARGET="14.0", SWIFT_VERSION="
               CLANG_ENABLE_MODULES="YES", ENABLE_HARDENED_RUNTIME="YES", CODE_SIGN_STYLE="Manual",
               CODE_SIGN_IDENTITY="-", CODE_SIGNING_ALLOWED="YES", GENERATE_INFOPLIST_FILE="NO",
               CODE_SIGN_INJECT_BASE_ENTITLEMENTS="NO",
-              CURRENT_PROJECT_VERSION="4", MARKETING_VERSION="0.4.0")
+              CURRENT_PROJECT_VERSION="5", MARKETING_VERSION="0.5.0")
 app_settings = dict(common, PRODUCT_BUNDLE_IDENTIFIER="com.timeowilliams.DeepFocusNative",
                     PRODUCT_NAME="Deep Focus Native", PRODUCT_MODULE_NAME="DeepFocusNative",
                     INFOPLIST_FILE="Configuration/App-Info.plist", CODE_SIGN_ENTITLEMENTS="Configuration/App.entitlements",
@@ -173,8 +173,9 @@ plists = {
                           NSCalendarsFullAccessUsageDescription="Choose calendars from your accounts to compare plans with activity. Events are written only when you explicitly publish confirmed activities.",
                           UILaunchScreen={}, UIApplicationSceneManifest={"UIApplicationSupportsMultipleScenes": False},
                           UISupportedInterfaceOrientations=["UIInterfaceOrientationPortrait", "UIInterfaceOrientationLandscapeLeft", "UIInterfaceOrientationLandscapeRight"],
-                          NSLocationWhenInUseUsageDescription="Deep Focus can record optional coarse place visits to help you reconstruct your day.",
-                          NSLocationAlwaysAndWhenInUseUsageDescription="Allow optional background place visits so you can confirm time away from your computer later. Coarse locations stay on this phone until you export them."),
+                          UIBackgroundModes=["location"],
+                          NSLocationWhenInUseUsageDescription="Record your location and timestamps for your daily review. Optional GitHub sharing uploads coordinates to your selected private repository.",
+                          NSLocationAlwaysAndWhenInUseUsageDescription="Record location while your phone is locked to help reconstruct your day. If you enable GitHub sharing, coordinates and timestamps are uploaded to your private repository."),
 }
 for name, value in plists.items():
     destination = config / name

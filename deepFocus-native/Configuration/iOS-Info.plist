@@ -25,14 +25,18 @@
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>Choose calendars from your accounts to compare plans with activity. Events are written only when you explicitly publish confirmed activities.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>Allow optional background place visits so you can confirm time away from your computer later. Coarse locations stay on this phone until you export them.</string>
+	<string>Record location while your phone is locked to help reconstruct your day. If you enable GitHub sharing, coordinates and timestamps are uploaded to your private repository.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Deep Focus can record optional coarse place visits to help you reconstruct your day.</string>
+	<string>Record your location and timestamps for your daily review. Optional GitHub sharing uploads coordinates to your selected private repository.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
 		<false/>
 	</dict>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+	</array>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UISupportedInterfaceOrientations</key>

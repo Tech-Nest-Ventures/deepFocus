@@ -6,6 +6,7 @@ struct CompanionView: View {
     @ObservedObject var model: CompanionModel
     @ObservedObject var store: TimelineStore
     @ObservedObject var calendars: CalendarWorkspace
+    @ObservedObject var sharing: LocationSharingModel
     @State private var showCalendars = false
     @State private var start = Date().addingTimeInterval(-1800)
     @State private var end = Date()
@@ -17,6 +18,7 @@ struct CompanionView: View {
     var body: some View {
         NavigationStack {
             Form {
+                LocationSharingView(model: sharing)
                 Section("Plans across your accounts") {
                     Button("Open calendars") { showCalendars = true }
                 }
@@ -71,7 +73,7 @@ struct CompanionView: View {
                         catch { store.errorMessage = "Could not prepare an export." }
                     }
                     Button("Import Deep Focus evidence") { importing = true }
-                    Text("Save a JSON export to Files and import it on your Mac. There is no automatic cloud or agent sharing. Exports can contain your activity tags and coarse place information.")
+                    Text("Save a JSON export to Files and import it on your Mac. This export is separate from optional GitHub location sharing. Exports can contain your activity tags and coarse place information.")
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 if let message = model.message { Section { Text(message) } }
